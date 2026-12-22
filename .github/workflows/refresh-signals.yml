@@ -1,0 +1,29 @@
+name: Refresh consumer signals
+# Reads three public RSS feeds once a day and commits any new items. No API key is used.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: refresh-signals
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.refresh_signals
+      - name: Commit new signals
+        run: |
+          git add data/live_signals.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh consumer signals"
+          git push

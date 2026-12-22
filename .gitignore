@@ -1,0 +1,36 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Local data: research databases can hold private notes and contacts
+*.db
+*.db-*
+*.sqlite*
+data/*
+!data/.gitkeep
+!data/live_signals.json
+exports/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
